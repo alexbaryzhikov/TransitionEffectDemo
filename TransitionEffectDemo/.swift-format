@@ -1,0 +1,14 @@
+{
+  "indentSwitchCaseLabels": true,
+  "indentation": {
+    "spaces": 4
+  },
+  "lineLength": 999,
+  "respectsExistingLineBreaks": true,
+  "rules": {
+    "OrderedImports": true
+  },
+  "spacesBeforeEndOfLineComments" : 1,
+  "tabWidth": 4,
+  "version": 1
+}
