@@ -7,13 +7,21 @@
 
 import UIKit
 
-class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UINavigationControllerDelegate {
 
     private var collectionView: UICollectionView!
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.delegate = self
         setupUI()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if isMovingFromParent {
+            navigationController?.delegate = nil
+        }
     }
 
     private func setupUI() {
@@ -70,5 +78,18 @@ class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, U
         let detailVC = DetailViewController()
         detailVC.coffeeShop = selectedShop
         navigationController?.pushViewController(detailVC, animated: true)
+    }
+
+    // MARK: - UINavigationControllerDelegate
+    func navigationController(
+        _ navigationController: UINavigationController,
+        animationControllerFor operation: UINavigationController.Operation,
+        from fromVC: UIViewController,
+        to toVC: UIViewController
+    ) -> (any UIViewControllerAnimatedTransitioning)? {
+        if operation == .push {
+            return BlurPushAnimator()
+        }
+        return nil
     }
 }
