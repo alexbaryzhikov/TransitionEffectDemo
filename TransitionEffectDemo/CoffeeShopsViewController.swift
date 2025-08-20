@@ -88,7 +88,7 @@ class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, U
         to toVC: UIViewController
     ) -> (any UIViewControllerAnimatedTransitioning)? {
         if operation == .push {
-            return BlurPushAnimator()
+            return DissolvePixellatePushAnimator()
         }
         return nil
     }
