@@ -7,7 +7,7 @@
 
 import UIKit
 
-class CoffeeShopCell: UICollectionViewCell {
+final class CoffeeShopCell: UICollectionViewCell {
     static let reuseIdentifier = "CoffeeShopCell"
 
     // UI Elements

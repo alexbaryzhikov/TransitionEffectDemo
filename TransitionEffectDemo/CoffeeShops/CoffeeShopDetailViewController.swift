@@ -1,5 +1,5 @@
 //
-//  DetailViewController.swift
+//  CoffeeShopDetailViewController.swift
 //  TransitionEffectDemo
 //
 //  Created by Aleksei Baryzhikov on 14.08.25.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-class DetailViewController: UIViewController {
+final class CoffeeShopDetailViewController: UIViewController {
 
     var coffeeShop: CoffeeShop?
 

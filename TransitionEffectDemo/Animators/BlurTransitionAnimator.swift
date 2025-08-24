@@ -1,5 +1,5 @@
 //
-//  BlurPushAnimator.swift
+//  BlurTransitionAnimator.swift
 //  TransitionEffectDemo
 //
 //  Created by Aleksei Baryzhikov on 17.08.25.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-class BlurPushAnimator: NSObject, UIViewControllerAnimatedTransitioning {
+final class BlurTransitionAnimator: NSObject, UIViewControllerAnimatedTransitioning {
 
     func transitionDuration(using transitionContext: (any UIViewControllerContextTransitioning)?) -> TimeInterval {
         return 0.5

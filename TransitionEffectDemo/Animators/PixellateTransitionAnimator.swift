@@ -1,5 +1,5 @@
 //
-//  DissolvePushAnimator.swift
+//  PixellateTransitionAnimator.swift
 //  TransitionEffectDemo
 //
 //  Created by Aleksei Baryzhikov on 18.08.25.
@@ -8,7 +8,7 @@
 import UIKit
 import simd
 
-class DissolvePixellatePushAnimator: NSObject, UIViewControllerAnimatedTransitioning {
+final class PixellateTransitionAnimator: NSObject, UIViewControllerAnimatedTransitioning {
 
     private var displayLink: CADisplayLink?
     private var startTime: CFTimeInterval = 0.0
@@ -97,14 +97,5 @@ class DissolvePixellatePushAnimator: NSObject, UIViewControllerAnimatedTransitio
         filter.setValue(inputImage, forKey: kCIInputImageKey)
         filter.setValue(scale * 100, forKey: kCIInputScaleKey)
         return filter.outputImage
-    }
-}
-
-extension UIView {
-    func snapshot(afterScreenUpdates: Bool = true) -> UIImage? {
-        let renderer = UIGraphicsImageRenderer(bounds: bounds)
-        return renderer.image { _ in
-            drawHierarchy(in: bounds, afterScreenUpdates: afterScreenUpdates)
-        }
     }
 }

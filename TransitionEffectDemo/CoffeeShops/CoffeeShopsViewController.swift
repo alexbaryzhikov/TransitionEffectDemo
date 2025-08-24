@@ -1,5 +1,5 @@
 //
-//  CoffeeShopViewController.swift
+//  CoffeeShopsViewController.swift
 //  TransitionEffectDemo
 //
 //  Created by Aleksei Baryzhikov on 14.08.25.
@@ -7,7 +7,7 @@
 
 import UIKit
 
-class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UINavigationControllerDelegate {
+final class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UINavigationControllerDelegate {
 
     private var collectionView: UICollectionView!
 
@@ -27,7 +27,6 @@ class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, U
     private func setupUI() {
         view.backgroundColor = .systemGroupedBackground
         title = "Coffee Shops"
-        navigationController?.navigationBar.prefersLargeTitles = true
 
         let layout = UICollectionViewFlowLayout()
         layout.sectionInset = UIEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
@@ -75,7 +74,7 @@ class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, U
     // MARK: - UICollectionViewDelegate
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let selectedShop = coffeeShops[indexPath.item]
-        let detailVC = DetailViewController()
+        let detailVC = CoffeeShopDetailViewController()
         detailVC.coffeeShop = selectedShop
         navigationController?.pushViewController(detailVC, animated: true)
     }
@@ -87,9 +86,7 @@ class CoffeeShopsViewController: UIViewController, UICollectionViewDataSource, U
         from fromVC: UIViewController,
         to toVC: UIViewController
     ) -> (any UIViewControllerAnimatedTransitioning)? {
-        if operation == .push {
-            return DissolvePixellatePushAnimator()
-        }
-        return nil
+        if operation == .none { return nil }
+        return MosaicTransitionAnimator()
     }
 }
